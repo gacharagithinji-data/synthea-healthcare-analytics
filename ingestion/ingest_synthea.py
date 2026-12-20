@@ -5,7 +5,7 @@ from pyspark.sql import functions as F
 spark = SparkSession.builder.appName("SyntheaBronzeIngestion").getOrCreate()
 
 # Configuration
-catalog = "healthcare_analytics"
+catalog = "healthcare_analytics_dev"
 schema = "bronze"
 volume_path = f"/Volumes/{catalog}/{schema}/raw_files"
 
