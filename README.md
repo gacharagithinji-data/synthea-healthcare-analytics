@@ -13,7 +13,7 @@ This project implements a **4-Tier Medallion Architecture** inside Databricks Un
 3. **Intermediate (`health_analytics.intermediate`):** dbt business logic models (`int_*`) computing patient age at encounter, length of stay, out-of-pocket costs, and clinical encounter summaries.
 4. **Gold (`health_analytics.gold`):** Dimensional Star Schema (`fct_*` and `dim_*`) powering executive BI dashboards.
 
-![4-Tier Medallion Architecture](assets/4-tier_medallion_architecture_diagram.png) !
+![4-Tier Medallion Architecture](assets/4-tier_medallion_architecture_diagram.png)
 
 ---
 
