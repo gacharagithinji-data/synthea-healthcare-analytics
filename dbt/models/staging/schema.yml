@@ -1,0 +1,130 @@
+version: 2
+
+models:
+  - name: stg_patients
+    description: "Cleaned patient information with Unity Catalog PHI/PII governance tags"
+    config: 
+      databricks_tags:
+        domain: "healthcare"
+        contains_phi: "true"
+    columns:
+      - name: patient_id
+        tests:
+          - unique
+          - not_null
+      - name: ssn
+        config: 
+          databricks_tags:
+            pii: "true"
+            sensitivity: "high"
+            pii_type: "ssn"
+      - name: drivers_license
+        config:
+          databricks_tags:
+            pii: "true"
+            sensitivity: "high"
+            pii_type: "government_id"
+      - name: passport
+        config:
+          databricks_tags:
+            pii: "true"
+            sensitivity: "high"
+            pii_type: "government_id"
+      - name: first_name
+        config:
+          databricks_tags:
+            pii: "true"
+            sensitivity: "medium"
+            pii_type: "name"
+      - name: middle_name
+        config:
+          databricks_tags:
+            pii: "true"
+            sensitivity: "medium"
+            pii_type: "name"
+      - name: last_name
+        config:
+          databricks_tags:
+            pii: "true"
+            sensitivity: "medium"
+            pii_type: "name"
+      - name: birth_date
+        config:
+          databricks_tags:
+            pii: "true"
+            sensitivity: "medium"
+            pii_type: "dob"
+      - name: street_address
+        config:
+          databricks_tags:
+            pii: "true"
+            sensitivity: "medium"
+            pii_type: "address"
+
+  - name: stg_encounters
+    description: "Cleaned patients encounter information and their payment arrangements"
+    columns:
+      - name: encounter_id
+        tests:
+          - unique
+          - not_null
+      - name: patient_id
+        tests:
+          - not_null
+  
+  - name: stg_conditions
+    description: "Cleaned information regarding patients diagnoses mapped to SNOMED-CT system codes"
+    columns:
+      - name: patient_id
+        tests:
+          - not_null
+      - name: encounter_id
+        tests:
+          - not_null
+  
+  - name: stg_medications
+    description: "Cleaned medication data mapped to RxNORM Concept Unique Identifiers codes plus medication payment arrangements"
+    columns:
+      - name: patient_id
+        tests:
+          - not_null
+      - name: encounter_id
+        tests:
+          - not_null
+  
+  - name: stg_organizations
+    description: "Cleaned information on health facilities and their utilization"
+    columns:
+      - name: organization_id
+        tests:
+            - unique
+            - not_null
+             
+  - name: stg_providers
+    description: "Cleaned information regarding health practioners"
+    columns:
+      - name: provider_id
+        tests:
+          - unique
+          - not_null
+      - name: first_name
+        config:
+          databricks_tags:
+            pii: "true"
+            sensitivity: "medium"
+            pii_type: "name"
+      - name: last_name
+        config:
+          databricks_tags:
+            pii: "true"
+            sensitivity: "medium"
+            pii_type: "name"
+      - name: street_address
+        config: 
+          databricks_tags:
+            pii: "true"
+            sensitivity: "medium"
+            pii_type: "address"
+
+            
+            

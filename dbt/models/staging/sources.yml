@@ -1,0 +1,20 @@
+version: 2
+
+sources:
+  - name: synthea_bronze
+    description: "Raw Sythea EHR data ingested as Delta tables into Unity Catalog"
+    database: healthcare_analytics_dev
+    schema: bronze
+    tables:
+      - name: raw_patients
+        description: "Raw data on patients, including personal and demographic information"
+      - name: raw_encounters
+        description: "Raw clinical encounters, visit classifications, and claim/coverage costs"
+      - name: raw_conditions
+        description: "Raw SNOMED-CT diagnosis records linked to patients and encounters"
+      - name: raw_medications
+        description: "Raw medication prescriptions, dispenses, and cost records"
+      - name: raw_providers
+        description: "Raw healthcare clinicians and their medical specialties"
+      - name: raw_organizations
+        description: "Raw healthcare facilities, hospitals, and clinics"
