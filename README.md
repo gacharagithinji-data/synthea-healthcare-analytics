@@ -41,6 +41,6 @@ synthea-health-analytics/
 
 ## Project Roadmap & Progress
 - [x] **Milestone 0:** Repository initialization & Kanban roadmap (`Issue #0`)
-- [x] **Milestone 1:** Unity Catalog setup, PySpark Bronze ingestion & dbt Cloud connection (`Issues #1–#3`)
+- [x] **Milestone 1:** Unity Catalog setup, PySpark Bronze ingestion & dbt Cloud connection (`Issues #1–#4`)
 - [ ] **Milestone 2:** Silver, Intermediate & Gold Star Schema dbt models + data quality tests (`Issues #7–#10`)
 - [ ] **Milestone 3:** Power BI executive dashboard & final documentation (`Issues #11–#13`)
