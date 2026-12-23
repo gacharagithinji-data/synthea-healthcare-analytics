@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: int_encounters_enriched
+    description: "Patient encounter data enriched with patient age at the start of the encounter, 
+                  length of stay in hours and out-of-pocket cost"
+    columns:
+      - name: encounter_id
+        description: "Unique identifier for each patient encounter"
+        data_tests:
+          - unique
+          - not_null
+      - name: patient_id
+        description: "Foreign key referencing the unique patient associated with each encounter"
+        data_tests:
+          - not_null
+      - name: patient_age_at_encounter
+        description: "Difference of the encounter start timestamp and the patient's birth date in full years"
+      - name: encounter_length_hours
+        description: "Duration of the patient's visit in hours rounded to 3 decimal places"
+      - name: out_of_pocket_cost
+        description: "The deficit between the total claim cost and payer's coverage, floored at 0.00"
+
+  - name: int_encounter_clinical_summary
+    description: "Enriched encounter data with aggregates of total diagnoses count, total medications count, 
+                  total dispenses count and total cost of medications for each unique encounter"
+    columns:
+      - name: encounter_id
+        description: "Unique identifier for each patient encounter"
+        data_tests:
+          - unique
+          - not_null
+      - name: patient_id
+        description: "Foreign key referencing the unique patient associated with each encounter"
+        data_tests:
+          - not_null
+      - name: diagnoses_count
+        description: "Total number of conditions identified during the encounter"
+        data_tests:
+          - not_null
+      - name: distinct_diagnoses_count
+        description: "Total number of unique conditions identified during the encounter"
+        data_tests:
+          - not_null
+      - name: medications_count
+        description: "Total number of prescriptions given to the patient during the encounter"
+        data_tests:
+          - not_null
+      - name: distinct_medications_count
+        description: "Total number of unique prescriptions given to the patient during the encounter"
+        data_tests:
+          - not_null
+      - name: total_dispenses
+        description: "Total number of doses handed to the patient during the encounter"
+        data_tests:
+          - not_null
+      - name: medications_total_cost
+        description: "The total cost of the medications prescribed to the patient during the encounter"
+        data_tests:
+          - not_null
+          
