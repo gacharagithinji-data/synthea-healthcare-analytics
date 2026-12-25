@@ -9,73 +9,111 @@ models:
         contains_phi: "true"
     columns:
       - name: patient_id
+        config:
+          databricks_tags:
+            phi: "true"
+            sensitivity: "high"
+            pii: "true"
+            pii_type: "identifier"
         tests:
           - unique
           - not_null
       - name: ssn
         config: 
           databricks_tags:
+            phi: "true"
+            sensitivity: "high"            
             pii: "true"
-            sensitivity: "high"
             pii_type: "ssn"
       - name: drivers_license
         config:
           databricks_tags:
+            phi: "true"
             pii: "true"
             sensitivity: "high"
             pii_type: "government_id"
       - name: passport
         config:
           databricks_tags:
+            phi: "true"
             pii: "true"
             sensitivity: "high"
             pii_type: "government_id"
       - name: first_name
         config:
           databricks_tags:
+            phi: "true"
             pii: "true"
             sensitivity: "medium"
             pii_type: "name"
       - name: middle_name
         config:
           databricks_tags:
+            phi: "true"
             pii: "true"
             sensitivity: "medium"
             pii_type: "name"
       - name: last_name
         config:
           databricks_tags:
+            phi: "true"
             pii: "true"
             sensitivity: "medium"
             pii_type: "name"
       - name: birth_date
         config:
           databricks_tags:
+            phi: "true"
             pii: "true"
             sensitivity: "medium"
             pii_type: "dob"
+      - name: death_date
+        config: 
+          databricks_tags:
+            phi: "true"
       - name: street_address
         config:
           databricks_tags:
+            phi: "true"
             pii: "true"
             sensitivity: "medium"
             pii_type: "address"
 
   - name: stg_encounters
     description: "Cleaned patients encounter information and their payment arrangements"
+    config: 
+      databricks_tags:
+        contains_phi: "true"
+        domain: "healthcare"
     columns:
       - name: encounter_id
         tests:
           - unique
           - not_null
       - name: patient_id
+        config: 
+          databricks_tags:
+            phi: "true"
+            pii: "true"
+            sensitivity: "high"
+            pii_type: "identifier"
         tests:
           - not_null
   
   - name: stg_conditions
     description: "Cleaned information regarding patients diagnoses mapped to SNOMED-CT system codes"
+    config: 
+      databricks_tags:
+        contains_phi: "true"
+        domain: "healthcare"
     columns:
       - name: patient_id
+        config: 
+          databricks_tags:
+            phi: "true"
+            pii: "true"
+            sensitivity: "high"
+            pii_type: "identifier"
         tests:
           - not_null
       - name: encounter_id
@@ -84,8 +122,18 @@ models:
   
   - name: stg_medications
     description: "Cleaned medication data mapped to RxNORM Concept Unique Identifiers codes plus medication payment arrangements"
+    config:
+      databricks_tags:
+        contains_phi: "true"
+        domain: "healthcare"
     columns:
       - name: patient_id
+        config: 
+          databricks_tags:
+            phi: "true"
+            pii: "true"
+            sensitivity: "high"
+            pii_type: "identifier"
         tests:
           - not_null
       - name: encounter_id

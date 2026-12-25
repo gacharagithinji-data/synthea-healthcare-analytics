@@ -1,0 +1,241 @@
+version: 2
+
+models:
+  - name: dim_patients
+    description: "Dimension table containing patient personal information, demographics, 
+                  residence information, healthcare costs and coverage and income.
+                  PHI/PII Unity Catalog tags are automatically inherited from stg_patients"
+    config: 
+      databricks_tags:
+        domain: "healthcare"
+        contains_phi: "true"
+    columns:
+      - name: patient_id
+        description: "Primary key identifying each patient"
+        data_tests:
+          - unique
+          - not_null
+      - name: first_name
+        description: "Patient's legal first name"
+      - name: last_name
+        description: "Patient's legal last name"
+      - name: ssn
+        description: "Patient's Social Security Number"
+      - name: drivers_license
+        description: "Patient's driver's license number"
+      - name: passport
+        description: "Patient's passport number"
+      - name: birth_date
+        description: "Patient's date of birth"
+      - name: death_date
+        description: "Patient's date of death if desceased"
+      - name: is_desceased
+        description: "A boolean indicating patient's mortality status"
+      - name: age
+        description: "Patient's current age or age at death if desceased"
+      - name: marital_status
+        description: "Patient's marital status code"
+      - name: race
+        description: "Patient's self-reported race"
+      - name: ethnicity
+        description: "Patient's self-reported ethnicity"
+      - name: gender
+        description: "Patient's administrative gender"
+      - name: birth_place
+        description: "Patient's place of birth"
+      - name: street_address
+        description: "Patient's residential address"
+      - name: city
+        description: "Patient's city of residence"
+      - name: county
+        description: "Patient's county of residence"
+      - name: state
+        description: "Patient's state of residence"
+      - name: zip_code
+        description: "Patient's postal zip code"
+      - name: healthcare_expenses
+        description: "Patient's lifetime healthcare costs in USD"
+      - name: healthcare_coverage
+        description: "Patient's lifetime healthcare costs covered by payers in USD"
+      - name: income
+        description: "Patient's annualized income"
+
+  - name: dim_providers
+    description: "Dimension table containing clinicians personal information, affiliated organization 
+                  where they practice, speciality, demographics and residence informtion, and utilization"
+    columns:
+      - name: provider_id
+        description: "Primary key identifying each healthcare practioner"
+        data_tests:
+          - unique
+          - not_null
+      - name: organization_id
+        description: "Foreign key referencing the facility where the clinician practices"
+      - name: first_name
+        description: "Provider's legal first name"
+      - name: last_name
+        description: "Provider's legal last name"
+      - name: gender
+        description: "Provider's administrative gender"
+      - name: speciality
+        description: "Provider's clinical speciality"
+      - name: street_address
+        description: "Provider's residential street address"
+      - name: state_name
+        description: "Provider's state of residence"
+      - name: zip_code
+        description: "Provider's postal zip code"
+      - name: encounters_count
+        description: "Provider's utilization count"
+
+  - name: dim_organizations
+    description: "Dimension table containing detailed information on health facilities including
+                  organization names, addresses, contact information, revenue figures, and utilization metrics"
+    columns:
+      - name: organization_id
+        description: "Primary key for each facility"
+        data_tests:
+          - unique
+          - not_null
+      - name: organization_name
+        description: "Facility name"
+      - name: street_address
+        description: "Facility's street address"
+      - name: city
+        description: "Facility's city of location"
+      - name: state_name
+        description: "Facility's state of location"
+      - name: zip_code
+        description: "Facility's postal zip code"
+      - name: phone_number
+        description: "Facility's primary contact phone number"
+      - name: revenue
+        description: "Reported revenue of the organization"
+      - name: utilization_count
+        description: "Total number of encounters at the organization"
+  
+  - name: fct_encounters
+    description: "Fact table containing encounter-grain detailed information about patient encounters within 
+                  healthcare settings. It includes data on patient demographics, encounter timing, 
+                  lengths, types, diagnoses, and costs associated with each encounter."
+    config: 
+      databricks_tags:
+        domain: "healthcare"
+        contains_phi: "true"
+    columns:
+      - name: encounter_id
+        description: "Primary key associated with each encounter"
+        data_tests:
+          - unique
+          - not_null
+      - name: patient_id
+        description: "Foreign key referencing associated patient in dim_patients"
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_patients')
+                field: patient_id
+      - name: organization_id
+        description: "Foreign key referencing dim_organizations"
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: 
+                to: ref('dim_organizations')
+                field: organization_id
+      - name: provider_id
+        description: "Foreign key referencing dim_providers"
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: 
+                to: ref('dim_providers')
+                field: provider_id
+      - name: payer_id
+        description: "Identifier for the insurance payer covering the encounter"
+      - name: encounter_start_at
+        description: "Timestamp when the encounter began"
+      - name: encounter_stop_at
+        description: "Timestamp when the encounter ended"
+      - name: encounter_date
+        description: "Calendar date when the encounter started"
+      - name: encounter_class
+        description: "Category of encounter (e.g., ambulatory, emergency, inpatient, wellness)"
+      - name: encounter_code
+        description: "SNOMED-CT procedure/encounter code"
+      - name: encounter_description
+        description: "Human-readable description of the encounter type"
+      - name: reason_code
+        description: "SNOMED-CT diagnosis code explaining the reason for the encounter"
+      - name: reason_description
+        description: "Description of the reason for the encounter"
+      - name: patient_age_at_encounter
+        description: "Patient's age in completed years at the time of the encounter"
+      - name: encounter_length_hours
+        description: "Duration of the encounter in hours"
+      - name: diagnoses_count
+        description: "Total diagnoses recorded during the encounter"
+      - name: distinct_diagnoses_count
+        description: "Distinct SNOMED-CT diagnoses recorded during the encounter"
+      - name: medications_count
+        description: "Total medication orders associated with the encounter"
+      - name: distinct_medications_count
+        description: "Distinct RxNorm medications associated with the encounter"
+      - name: total_dispenses
+        description: "Total medication dispenses associated with the encounter"
+      - name: base_encounter_cost
+        description: "Base cost of the clinical encounter in USD"
+      - name: total_claim_cost
+        description: "Total facility/claim cost for the encounter in USD"
+      - name: payer_coverage
+        description: "Portion of the encounter claim cost covered by insurance in USD"
+      - name: out_of_pocket_cost
+        description: "Patient out-of-pocket cost for the encounter in USD"
+      - name: medications_total_cost
+        description: "Total pharmacy medication cost associated with the encounter in USD"
+
+  
+  - name: fct_conditions
+    description: "Diagnosis-grain fact table capturing each patient condition diagnosis event, 
+    SNOMED-CT code, resolution status, and condition duration in days"
+    config: 
+      databricks_tags:
+        domain: "healthcare"
+        contains_phi: "true"
+    columns:
+      - name: condition_id
+        description: "Surrogate primary key uniquely identifying each condition diagnosis record"
+        data_tests:
+          - unique
+          - not_null
+      - name: patient_id
+        description: "Foreign key referencing dim_patients"
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_patients')
+                field: patient_id
+      - name: encounter_id
+        description: "Foreign key referencing fct_encounters"
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fct_encounters')
+                field: encounter_id
+      - name: snomed_code
+        description: "SNOMED-CT clinical terminology code for the diagnosed condition"
+        data_tests:
+          - not_null
+      - name: condition_description
+        description: "Human-readable description of the diagnosed condition"
+      - name: condition_start_date
+        description: "Date the condition was first recorded/diagnosed"
+      - name: condition_stop_date
+        description: "Date the condition was resolved, if applicable"
+      - name: is_resolved
+        description: "Boolean flag indicating whether the condition has a recorded stop date"
+      - name: condition_duration_days
+        description: "Total duration of resolved conditions in days"
