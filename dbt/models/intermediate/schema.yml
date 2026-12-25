@@ -4,6 +4,10 @@ models:
   - name: int_encounters_enriched
     description: "Patient encounter data enriched with patient age at the start of the encounter, 
                   length of stay in hours and out-of-pocket cost"
+    config: 
+      databricks_tags:
+        domain: "healthcare"
+        contains_phi: "true"
     columns:
       - name: encounter_id
         description: "Unique identifier for each patient encounter"
@@ -24,6 +28,10 @@ models:
   - name: int_encounter_clinical_summary
     description: "Enriched encounter data with aggregates of total diagnoses count, total medications count, 
                   total dispenses count and total cost of medications for each unique encounter"
+    config:
+      databricks_tags:
+        domain: "healthcare"
+        contains_phi: "true"
     columns:
       - name: encounter_id
         description: "Unique identifier for each patient encounter"
