@@ -16,7 +16,7 @@ renamed as (
         zip as zip_code,
         cast(lat as double) as latitude,
         cast(lon as double) as longitude,
-        cast(encounters as integer) as encounters_count,
+        cast(utilization as integer) as utilization_count,
         cast(procedures as integer) as procedures_count,
         _ingested_at
     from source

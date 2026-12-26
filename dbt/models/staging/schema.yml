@@ -46,13 +46,6 @@ models:
             pii: "true"
             sensitivity: "medium"
             pii_type: "name"
-      - name: middle_name
-        config:
-          databricks_tags:
-            phi: "true"
-            pii: "true"
-            sensitivity: "medium"
-            pii_type: "name"
       - name: last_name
         config:
           databricks_tags:
