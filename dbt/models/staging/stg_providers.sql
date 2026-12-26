@@ -17,7 +17,6 @@ renamed as (
         cast(lat as double) as latitude,
         cast(lon as double) as longitude,
         cast(utilization as integer) as utilization_count,
-        cast(procedures as integer) as procedures_count,
         _ingested_at
     from source
 )

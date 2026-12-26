@@ -57,8 +57,6 @@ models:
         description: "Patient's lifetime healthcare costs in USD"
       - name: healthcare_coverage
         description: "Patient's lifetime healthcare costs covered by payers in USD"
-      - name: income
-        description: "Patient's annualized income"
 
   - name: dim_providers
     description: "Dimension table containing clinicians personal information, affiliated organization 
