@@ -85,8 +85,8 @@ models:
         description: "Provider's state of residence"
       - name: zip_code
         description: "Provider's postal zip code"
-      - name: encounters_count
-        description: "Provider's utilization count"
+      - name: utilization_count
+        description: "Provider's total number of encounters with patients"
 
   - name: dim_organizations
     description: "Dimension table containing detailed information on health facilities including

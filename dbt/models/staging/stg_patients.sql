@@ -12,7 +12,6 @@ renamed as (
         passport,
         prefix as name_prefix,
         first as first_name,
-        middle as middle_name,
         last as last_name,
         suffix as name_suffix,
         maiden as maiden_name,

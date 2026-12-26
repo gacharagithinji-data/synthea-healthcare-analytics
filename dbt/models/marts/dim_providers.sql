@@ -18,7 +18,7 @@ final as (
         p.city,
         s.state_name,
         p.zip_code,
-        p.encounters_count
+        p.utilization_count
     from providers as p
     left join states as s
         on p.state_code = s.state_code
