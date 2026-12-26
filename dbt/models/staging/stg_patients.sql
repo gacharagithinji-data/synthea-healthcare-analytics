@@ -29,7 +29,6 @@ renamed as (
         cast(lon as double) as longitude,
         cast(healthcare_expenses as decimal(18,2)) as healthcare_expenses,
         cast(healthcare_coverage as decimal(18,2)) as healthcare_coverage,
-        cast(income as decimal(18,2)) as income,
         _ingested_at
     from source
 )

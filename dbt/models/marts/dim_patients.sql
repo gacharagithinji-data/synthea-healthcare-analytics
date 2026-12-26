@@ -29,8 +29,7 @@ final as (
         state,
         zip_code,
         healthcare_expenses,
-        healthcare_coverage,
-        income
+        healthcare_coverage
     from patients
 )
 
