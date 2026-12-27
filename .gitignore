@@ -24,3 +24,7 @@ venv/
 Thumbs.db
 .vscode/
 .idea/
+
+# Allow seeds to commit
+!dbt/seeds/*.csv
+
