@@ -27,6 +27,10 @@ models:
       +schema: gold
       +materialized: table
 
+seeds:
+  synthea_healthcare_analytics:
+    +schema: silver
+
 # Automatic Databricks tags propagation downstream
 on-run-end: 
   - "{{ propagate_databricks_tags(results) }}"
