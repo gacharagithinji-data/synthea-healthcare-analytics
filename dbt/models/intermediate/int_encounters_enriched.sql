@@ -20,7 +20,7 @@ enriched as (
         e.encounter_stop_at,
 
         -- Patient age at the start of the encounter (in full years)
-        floor(datediff(cast(e.encounter_start_at as date), p.birth_date) / 365.25) as patient_age_at_encounter,
+        least(cast(floor(datediff(cast(e.encounter_start_at as date), p.birth_date) / 365.25) as int), 90) as patient_age_at_encounter,
 
         -- Encounter length of stay in hours
         round((unix_timestamp(e.encounter_stop_at) - unix_timestamp(e.encounter_start_at)) / 3600, 2) as encounter_length_hours,

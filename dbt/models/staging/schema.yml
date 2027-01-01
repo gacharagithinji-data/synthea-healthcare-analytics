@@ -11,10 +11,8 @@ models:
       - name: patient_id
         config:
           databricks_tags:
-            phi: "true"
             sensitivity: "high"
-            pii: "true"
-            pii_type: "identifier"
+            pii_type: "pseudonymous_id"
         tests:
           - unique
           - not_null
@@ -58,12 +56,15 @@ models:
           databricks_tags:
             phi: "true"
             pii: "true"
-            sensitivity: "medium"
+            sensitivity: "high"
             pii_type: "dob"
       - name: death_date
         config: 
           databricks_tags:
+            pii: "true"
             phi: "true"
+            sensitivity: "high"
+            pii_type: "date_of_death"
       - name: street_address
         config:
           databricks_tags:
@@ -86,10 +87,8 @@ models:
       - name: patient_id
         config: 
           databricks_tags:
-            phi: "true"
-            pii: "true"
             sensitivity: "high"
-            pii_type: "identifier"
+            pii_type: "pseudonymous_id"
         tests:
           - not_null
   
@@ -103,10 +102,8 @@ models:
       - name: patient_id
         config: 
           databricks_tags:
-            phi: "true"
-            pii: "true"
             sensitivity: "high"
-            pii_type: "identifier"
+            pii_type: "pseudonymous_id"
         tests:
           - not_null
       - name: encounter_id
@@ -123,10 +120,8 @@ models:
       - name: patient_id
         config: 
           databricks_tags:
-            phi: "true"
-            pii: "true"
             sensitivity: "high"
-            pii_type: "identifier"
+            pii_type: "pseudonymous_id"
         tests:
           - not_null
       - name: encounter_id

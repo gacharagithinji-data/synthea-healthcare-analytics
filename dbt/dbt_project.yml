@@ -34,3 +34,4 @@ seeds:
 # Automatic Databricks tags propagation downstream
 on-run-end: 
   - "{{ propagate_databricks_tags(results) }}"
+  - "{{ apply_databricks_column_masks(results) }}"
