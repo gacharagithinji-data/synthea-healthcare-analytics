@@ -17,7 +17,7 @@ final as (
             when death_date is not null then true
             else false
         end as is_deceased,
-        cast(floor(datediff(coalesce(death_date, current_date()), birth_date) / 365.25) as integer) as age,
+        least(cast(floor(datediff(coalesce(death_date, current_date()), birth_date) / 365.25) as integer), 90) as age,
         marital_status,
         race,
         ethnicity,
